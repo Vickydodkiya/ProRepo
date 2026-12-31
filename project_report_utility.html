@@ -26,12 +26,41 @@ kbd{font:12px "Segoe UI",sans-serif;border:1px solid currentColor;border-radius:
 #issueCount{border-radius:20px;padding:0 6px;background:#ffcf85;color:#483112;line-height:19px;font-size:11px}
 #issueCount:empty{display:none}
 #exportBtn{background:#71e2c8;color:#0f3040;padding-inline:15px}
-.steps{overflow-x:auto;scrollbar-width:thin;padding:0 2.5%;gap:clamp(10px,3vw,52px)}
+.steps{padding:0 2.5%;gap:clamp(10px,3vw,52px)}
+.reportSteps{display:flex;gap:inherit;overflow-x:auto;scrollbar-width:thin;flex:1;min-width:0}
 .steps button{height:51px;border:0;border-radius:0;border-bottom:3px solid transparent;flex:none;padding:2px 2px 0;background:none;white-space:nowrap;color:var(--muted);margin:0;font-size:13px}
 .steps button:hover,.steps button[aria-current=true]{color:var(--brand);border-color:var(--brand)}
 .steps i{display:grid;place-items:center;font:600 12px "Segoe UI",sans-serif;width:23px;height:23px;border-radius:50%;background:#edf1f5}
 .steps .done i{color:var(--brand);background:var(--tint)}
 .steps [aria-current=true] i{color:white;background:var(--brand)}
+#helpTab{gap:6px}
+.steps button:focus-visible{outline-offset:-3px}
+#helpPage{max-width:1090px;margin:auto}
+#helpPage .rowHead{justify-content:space-between;margin-bottom:20px}
+#helpPage h1{font-size:25px}
+#helpPage h2{margin:0 0 12px}
+#helpPage p{margin:4px 0 0}
+.helpColumns{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,32%);gap:clamp(24px,4vw,60px)}
+.helpSteps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;gap:16px}
+.helpSteps li{position:relative;padding-left:40px;counter-increment:step}
+.helpSteps li::before{content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--brand);background:var(--tint);font-weight:700}
+.helpSide{display:grid;align-content:start;gap:18px}
+.helpSide>div{padding:16px 18px;border:1px solid var(--line);border-radius:10px}
+.helpSide .developer{background:var(--tint);border-color:transparent}
+.developer strong{display:block;font-size:20px;letter-spacing:-.4px}
+.developer a{color:var(--brand);text-underline-offset:3px;overflow-wrap:anywhere}
+.helpSide .risk{background:#fff8eb;border-color:#f1dbb1}
+.risk h3{display:flex;align-items:center;gap:7px;color:#80500e}
+#helpPage .risk p{color:#664e2d}
+.helpTerms{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+#helpPage .helpTerms p{margin-top:10px}
+.helpTerms b{color:var(--ink)}
+@media(max-width:780px){
+ .helpColumns{grid-template-columns:1fr}
+ #helpPage h1{font-size:21px}
+ #helpTab{box-shadow:-8px 0 8px -9px #142d4355;padding-left:8px}
+}
+@media(max-width:530px){#helpTab span{display:none}}
 #wrap{display:grid;margin:auto;padding:22px 2.5% 28px;max-width:1680px;grid-template-columns:minmax(0,1fr);align-items:start;gap:22px}
 main,section,.launch>*{min-width:0}
 main{max-width:1200px;width:100%;margin:auto}
@@ -577,7 +606,10 @@ body:not(.accountFull) #bulk{order:1;margin-left:auto}body:not(.accountFull) .fi
 <button onclick="save()" aria-label="Save report file" title="Save report file (Ctrl+S)"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h12l4 4v14H4z M8 3v6h8V3 M8 21v-7h8v7"/></svg><span>Save</span></button>
 <button id="checksBtn" onclick="go(7)" aria-controls="checks" title="Report checks" aria-label="Checks"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l2 2 4-5 M12 6h9 M3 16l2 2 4-5 M12 16h9"/></svg><span>Checks</span><b id="issueCount"></b></button>
 <button id="exportBtn" onclick="go(6)"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5"/></svg> Export</button>
-</div><nav class="steps" data-nav="main"><button data-t="0" onclick="go(0)"><i>1</i>Start</button><button data-t="1" onclick="go(1)"><i>2</i>Details</button><button data-t="2" onclick="go(2)"><i>3</i>Accounts</button><button data-t="3" onclick="go(3)"><i>4</i>Cost and loans</button><button data-t="4" onclick="go(4)"><i>5</i>Write-up</button><button data-t="6" onclick="go(6)"><i>6</i>Export</button></nav></header>
+</div><nav class="steps" data-nav="main" aria-label="Report and help">
+<div class="reportSteps"><button data-t="0" onclick="go(0)"><i>1</i>Start</button><button data-t="1" onclick="go(1)"><i>2</i>Details</button><button data-t="2" onclick="go(2)"><i>3</i>Accounts</button><button data-t="3" onclick="go(3)"><i>4</i>Cost and loans</button><button data-t="4" onclick="go(4)"><i>5</i>Write-up</button><button data-t="6" onclick="go(6)"><i>6</i>Export</button></div>
+<button id="helpTab" data-t="help" aria-controls="helpPage" aria-label="Help &amp; About" onclick="showHelp()"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3h.01"/></svg>Help<span>&amp; About</span></button>
+</nav></header>
 <dialog id="accountLibrary" aria-labelledby="libraryHeading">
  <h2 id="libraryHeading">Add template accounts</h2>
  <p class="note">Choose missing ledgers to add without sample amounts. Existing entries and loan schedules stay in place.</p>
@@ -630,6 +662,52 @@ body:not(.accountFull) #bulk{order:1;margin-left:auto}body:not(.accountFull) .fi
 </dialog>
 <dialog id="finder" aria-label="Search utility"><div class="findBox"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><input id="finderInput" aria-label="Search pages, actions and accounts" placeholder="Search actions, accounts, loans and pages" oninput="findMatches()"><button aria-label="Close search" onclick="$('finder').close()"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="matches"></div><div class="keys"><kbd>↑</kbd><kbd>↓</kbd> Navigate &nbsp; <kbd>Enter</kbd> Open &nbsp; <kbd>Esc</kbd> Close</div></dialog>
 <div id="wrap"><main><p class="bad" hidden id="storageError">Browser storage unavailable or full. Use Save file to keep your work.</p>
+<section data-g="main" data-p="help" id="helpPage" aria-labelledby="helpTitle" hidden>
+ <div class="rowHead"><h1 id="helpTitle">How to use ProRepo</h1><button id="helpBack" onclick="returnFromHelp()"></button></div>
+ <div class="helpColumns">
+  <ol class="helpSteps" aria-label="Report steps">
+   <li><h3>Start with a business template</h3>
+    <p>Choose a business type and template on <b>Start</b>. To explore a completed report, select <b>Open prefilled example</b>. For your own report, set the period and units, then choose <b>Enter accounts</b> or <b>Excel or paste</b>.</p></li>
+   <li><h3>Confirm the details</h3>
+    <p>In <b>Details</b>, check the applicant, business name, financial years, tax assumptions and units. Make sure the actual, estimated and projected years match your records.</p></li>
+   <li><h3>Enter and review accounts</h3>
+    <p>In <b>Accounts</b>, enter actual figures from your books or use <b>Import figures</b>. Remove subtotals before importing to avoid counting them twice. Review the forecast method for each account.</p></li>
+   <li><h3>Add project costs and loans</h3>
+    <p>Enter each cost and loan once in <b>Cost and loans</b>. Use <b>Report only</b> for costs already in Accounts. Check interest and repayments under <b>Schedules</b>.</p></li>
+   <li><h3>Prepare the write-up</h3>
+    <p>In <b>Write-up</b>, choose <b>Draft summary from figures</b>. Edit the text to explain the business, funding request and assumptions behind the forecast.</p></li>
+   <li><h3>Check and export</h3>
+    <p>Open <b>Checks</b> and review each warning. In <b>Export</b>, choose <b>Pages to export</b>, then <b>Preview report</b>. Verify the figures before downloading the PDF or Excel file.</p></li>
+  </ol>
+  <aside class="helpSide" aria-label="About ProRepo">
+   <div class="developer">
+    <h3>Developer</h3>
+    <strong>Vishal Nagar</strong>
+    <a href="mailto:vishaldodkiya@gmail.com">vishaldodkiya@gmail.com</a>
+    <p>ProRepo is a hobby project. Email me for feedback, bug reports or licensing requests. Please leave out client data.</p>
+   </div>
+   <div class="risk">
+    <h3><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 6v5m0 3h.01"/></svg>Use at your own risk</h3>
+    <p>Calculations and forecasts can be wrong even when checks pass. Verify them against your records and seek professional advice before submitting a report or making a financial decision.</p>
+   </div>
+   <div><h3>Save and reopen your work</h3>
+    <p>Use <b>Save</b> to keep an editable JSON file and <b>Open</b> to resume. The client library is stored in this browser. Use <b>Back up all</b> on Start before moving the app or clearing browser data.</p>
+   </div>
+  </aside>
+ </div>
+ <details><summary>Optional AI workflow and privacy</summary>
+  <p>On <b>Start</b>, choose a task under <b>Build with AI</b>. Use <b>View prompt</b> to check for confidential data. Change requests may include current financial figures. Remove sensitive details before sharing anything with an external AI service.</p>
+  <p>Copy the prompt to your chosen service, paste its JSON response into ProRepo and select <b>Review reply</b>. Reject incorrect entries and verify the remaining figures before choosing <b>Apply</b>.</p>
+ </details>
+ <div class="helpTerms">
+  <h2>Terms and conditions</h2>
+  <p><b>License to use ProRepo.</b> Vishal Nagar grants you a non-exclusive, non-transferable license to run ProRepo and keep backup copies. You may prepare, edit and share reports for yourself, your business or your clients.</p>
+  <p><b>Copying and distribution.</b> Except as this license or applicable law permits, you need prior written permission from Vishal Nagar to copy, modify, rebrand, publish, redistribute, sublicense or sell ProRepo or its original code. Keep copyright and license notices intact. Third-party components, including ExcelJS and jsPDF, remain subject to their own licenses.</p>
+  <p><b>Your responsibilities.</b> Use only data you have permission to process and share. Protect your files and backups. You are responsible for the accuracy of your inputs, the reports you submit and the decisions you make.</p>
+  <p><b>Disclaimer and limits of liability.</b> ProRepo is provided “as is” without warranties of accuracy, availability or fitness for a particular purpose. It provides no professional financial, accounting, tax or legal advice and cannot guarantee loan approval. To the fullest extent permitted by law, Vishal Nagar accepts no liability for errors, lost data, financial losses or other damages arising from use of the app or its reports. These terms preserve any rights or remedies that the law does not allow you to waive.</p>
+  <p class="note">© 2026 Vishal Nagar. All rights reserved.</p>
+ </div>
+</section>
 <section data-g="main" data-p="0" hidden>
 <div id="resume" hidden></div>
 <div class="launchHead"><h1>Create a project report</h1><p>Choose a business, then build from a profit target, read your books or enter figures yourself.</p></div>
@@ -2061,7 +2139,26 @@ narrowAccounts.addEventListener('change',()=>foldAccounts(narrowAccounts.matches
 $('lines').addEventListener('pointerdown',()=>{
  if(accountView&&narrowAccounts.matches&&!document.body.classList.contains('toolsFolded'))foldAccounts(true,false)
 });
+// Keep the current editor and its subview intact while reading the guide.
+let helpScroll=0;
+function showHelp(){
+ if(accountView)leaveAccounts(true);
+ if($('helpPage').hidden)helpScroll=scrollY;
+ closeTip();
+ $('helpBack').innerHTML=icon('prev')+' Back to '+(CUR===7?'Checks':STEPS[CUR]);
+ $('checksBtn').setAttribute('aria-current','false');
+ tab('main','help');$('path').hidden=true;
+ scrollTo(0,0);$('helpTab').focus({preventScroll:true})
+}
+function returnFromHelp(){
+ tab('main',String(CUR));$('path').hidden=!CUR||CUR===7;
+ $('checksBtn').setAttribute('aria-current',CUR===7);
+ const current=document.querySelector('header [aria-current=true]');
+ current?.focus({preventScroll:true});current?.scrollIntoView({block:'nearest',inline:'nearest'});
+ scrollTo(0,helpScroll)
+}
 function go(i){
+ if(!$('helpPage').hidden)returnFromHelp();
  if(i===5)i=CUR===6?4:6;
  if(i>0&&i!==7&&!CUR&&!D.lines.length&&!D.info.some(o=>has(o.v))&&!timeline(D).ok&&['qApplicant','qBusiness','qBank','qTax','qGrowth'].some(id=>has($(id).value))){
   begin('nav',i);return
@@ -2224,6 +2321,7 @@ function findMatches(){
   if(query.every(t=>(name+' '+hint).toLowerCase().includes(t)))options.push({name,hint,run,type})
  };
  STEPS.forEach((t,i)=>t&&add(t,'Page '+(i===6?6:i+1),()=>go(i),'file'));
+ add('Help & About','How to use ProRepo, developer, terms and license',showHelp,'file');
  add('Import Excel or paste','Accounts',()=>jump(2,'#tb'),'data');
  add('AI build or change report','Prompt and JSON import',()=>jump(0,'#ai'),'ai');
  add('Firm defaults','Logo, preparer and signatory',()=>jump(0,'#firm-by'));add('Clients','Renew or copy',()=>jump(0,'#clientSearch'));add('Cover and theme','Export',()=>jump(6,'#skin'));add('What if','Borrowing capacity and sales',()=>jump(1,'#whatDSCR'));add('Estimate current year','Months and seasonality',()=>jump(1,'#elapsed'));
@@ -2502,7 +2600,7 @@ function live(){
  $('checksBtn').setAttribute('aria-label',started&&count?'Checks, '+count+' to review':'Checks');
  if(CUR===7)drawChecks();if(CUR===2&&NOW)indicators();if(CUR===1)taxProjection(NOW?.m);
  const done=[started,!!(D.info[0]?.v&&D.info[1]?.v&&timeline(D).ok&&(has(D.set.tax)||taxKind(D))),NOW&&NOW.m.R.every(r=>r.S>0)&&!NOW.m.trace.some(p=>p.account==='Balance sheet'),D.loans.some(loanUsed)&&!NOW?.m.trace.some(p=>p.year==='Loan terms'),D.text.some(x=>x.b.trim()),started&&!!D.cover.title,started&&!!NOW&&!count];
- document.querySelectorAll('.steps button').forEach((b,i)=>{b.classList.toggle('done',!!done[b.dataset.t]);b.firstChild.textContent=done[b.dataset.t]?'✓':i+1});
+ document.querySelectorAll('.reportSteps button').forEach((b,i)=>{b.classList.toggle('done',!!done[b.dataset.t]);b.firstChild.textContent=done[b.dataset.t]?'✓':i+1});
 }
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key!='Enter'||!t.matches('td input'))return;const{k,fy}=t.dataset;
 if(fy){const a=[...document.querySelectorAll(`#lines input[data-fy="${fy}"]`)].filter(x=>x.dataset.k==k&&!x.closest('tr').hidden);a[a.indexOf(t)+1]?.focus();return}
